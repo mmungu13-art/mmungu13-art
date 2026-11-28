@@ -2,7 +2,7 @@
 body {
   background-color: #EAEAEA;
   color: #555555;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Georgia, 'Times New Roman', Times, serif;;
   margin: 0;}
 img {
   display: block;}
@@ -18,6 +18,11 @@ header a:visited {
   color: #2e700a;}
 header a:hover {
   color: #ffffff;}
+h1 {
+  margin: 0;
+  padding: 0.5em 0;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  letter-spacing: 0.25em;}
 nav {
   background: #80a027;}
 nav ul {
@@ -37,6 +42,18 @@ nav a {
   color: #ffffff;
   font-weight: bold;
   text-decoration: none;}
+nav a:focus-visible {
+  background: #2e700a;
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+nav a[aria-current="page"] {
+  background: #2e700a;
+}
+main {
+  display: block;
+  background-color: #FFFFFF;
+  padding: 2rem 1.5rem;}
 .intro {
   background-color: #ffdbf1;          
   border-left: 6px solid #80a027;     
@@ -54,30 +71,169 @@ nav a:hover {
   display: flex;
   gap: 1.5rem;
   margin-bottom: 2rem;}
+.row.about-row {
+  align-items: center;}
+.about-row p{
+  font-size: 1.1rem;  
+  line-height: 1.5;
+}
 .column {
   flex: 1;}
 .column img {
   width: 100%;
   height: 220px;
-  object-fit: cover;}
-h1 {
+  object-fit: cover;
+  border-radius: 6px;}
+.column img.full-img {
+  height: auto;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 6px;}
+.about-row .column img.full-img {
+  width: 100%;
+  height: 400px;
+  max-height: none;
+  object-fit: cover;
+  object-position: center bottom;
   margin: 0;
-  padding: 0.5em 0;
-  font-family: Georgia, 'Times New Roman', Times, serif;
-  letter-spacing: 0.25em;}
+  border-radius: 12px;
+}
 h2 {
   color: #2e700a;
   font-family: Georgia, 'Times New Roman', Times, serif;}
 h3 {
   color: #80a027;
   font-family: Georgia, 'Times New Roman', Times, serif;}
-main {
-  display: block;
-  background-color: #FFFFFF;
-  padding: 2rem 1.5rem;}
 #contact {
   font-size: 90%;}
+.review {
+  border-bottom: 2px solid #ffdbf1;
+  margin-bottom: 2rem;
+}
+.review:last-of-type {
+  border-bottom: none;
+}
+.review h3 {
+  margin-top: 0;
+}
+.photo-pair {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.photo-pair figure {
+  margin: 0;
+}
+.photo-pair img {
+  width: 100%;
+  height: 425px;
+  border-radius: 6px;
+}
+.photo-pair figcaption {
+  font-size: 0.9rem;
+  font-style: italic;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+.trail-stats {
+  margin: 0;
+  padding-bottom: 1.5rem;
+}
+.trail-stats dt {
+  color: #2e700a;
+  font-weight: bold;
+  margin-top: 1rem;
+}
+.trail-stats dt:first-child {
+  margin-top: 0;
+}
+.trail-stats dd {
+  margin: 0.25rem 0 0;
+  line-height: 1.5;
+}
+.table-wrap{
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+.trail-table {
+  width: 100%;
+  min-width: 700px;
+  table-layout: fixed;
+  border-collapse: fixed;
+}
+.trail-table th,
+.trail-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid #ffdbf1;
+  line-height: 1.5;
+}
+.trail-table th {
+  background-color: #ffdbf1;
+  color: #2e700a;
+}
+@media (max-width: 600px) {
+  .photo-pair {
+    grid-template-columns: 1fr;
+  }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;}
+}
+/* Tips form */
+.tips-form {
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+.form-field {
+  margin-bottom: 1.25rem;
+}
+
+.form-field label {
+  display: block;
+  color: #2e700a;
+  font-weight: bold;
+  margin-bottom: 0.4rem;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: #555555;
+  border: 2px solid #ffdbf1;
+  border-radius: 12px;
+}
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: #2e700a;
+}
+.tips-form button {
+  background-color: #2e700a;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.tips-form button:hover,
+.tips-form button:focus-visible {
+  background-color: #1a4a05;
+}
 footer {
   text-align: center;
-  padding: 2em;
+  padding: 1rem 0;
   background-color: #ffdbf1;}
